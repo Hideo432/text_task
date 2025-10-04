@@ -1,0 +1,23 @@
+.timer-font {
+  font-family: "Raleway", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.timerAnimation {
+  animation-name: timer;
+  animation-duration: 2s;
+
+  animation-iteration-count: 2;
+}
+
+@keyframes timer {
+  0% {
+    color: #fdb056;
+  }
+  50% {
+    color: #e24c4c;
+  }
+  100% {
+    color: #fdb056;
+  }
+}

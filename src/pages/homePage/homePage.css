@@ -1,0 +1,115 @@
+.custom-radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-left: 30px;
+  font-family: sans-serif;
+}
+
+/* Скрываем стандартную радио-кнопку */
+.custom-radio input[type="radio"] {
+  display: none;
+}
+
+/* Стиль кастомной "радио" */
+.custom-radio .radio-mark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  background-color: #eee;
+  border-radius: 50%;
+  border: 2px solid #aaa;
+  transition: all 0.3s;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-mark {
+  background-color: #2196f3;
+  border-color: #2196f3;
+}
+
+.custom-radio .radio-mark::after {
+  content: "";
+  position: absolute;
+  display: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+
+/* Показываем точку, когда выбрано */
+.custom-radio input[type="radio"]:checked + .radio-mark::after {
+  display: block;
+}
+
+.buttonAnimation {
+  animation-name: button;
+  animation-duration: 2s;
+
+  animation-iteration-count: infinite;
+}
+
+@keyframes button {
+  0% {
+    background-color: #fdb056;
+  }
+  50% {
+    background-color: #e24c4c;
+  }
+  100% {
+    background-color: #fdb056;
+  }
+}
+
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+
+  padding: 100px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  background: white;
+}
+.modal-overlay {
+  width: 100%;
+  background-color: #00000050;
+  height: 100%;
+}
+
+@media (width >= 64rem) {
+  .img-span {
+    content: "";
+    position: absolute;
+
+    width: 100%;
+    bottom: 90px;
+    box-shadow: 0 0 50px 50px #232829;
+  }
+}
+@media (width >= 48rem) {
+  .img-span {
+    content: "";
+    position: absolute;
+
+    width: 100%;
+    bottom: 90px;
+    box-shadow: 0 0 50px 50px #232829;
+  }
+}
+@media (width <= 1024px) {
+  .img-span {
+    display: none;
+  }
+}

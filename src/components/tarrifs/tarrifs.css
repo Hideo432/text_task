@@ -1,0 +1,66 @@
+.grid-tarrifs {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas:
+    "A A A A A A"
+    "B B C C D D"
+    "B B C C D D";
+}
+
+.A {
+  grid-area: A;
+}
+.B {
+  grid-area: B;
+}
+.C {
+  grid-area: C;
+}
+.D {
+  grid-area: D;
+}
+
+.tarrif_offer {
+  position: relative;
+
+  text-decoration: line-through;
+}
+
+.offer_span {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background-color: #919191;
+  transition: 1s;
+  position: relative;
+}
+.price_span {
+  position: relative;
+  transition: 1s;
+  content: "";
+  width: 0px;
+  height: 1px;
+  background-color: #919191;
+}
+.priceAnimation::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 5px;
+  width: 100%;
+  background-color: #dd4646;
+  animation: priceAnim 2s forwards;
+  pointer-events: none;
+}
+
+@keyframes priceAnim {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
